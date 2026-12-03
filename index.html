@@ -529,6 +529,12 @@
     .contact-card, .info-card { padding: 28px 20px; }
     .bottom-bar { padding: 16px 20px; }
   }
+
+  .deal-banner { position:fixed; z-index:110; right:20px; bottom:18px; width:min(400px,calc(100% - 32px)); background:white; color:var(--green-deep); border:1px solid #cfcfcf; border-radius:5px; padding:18px 48px 18px 20px; box-shadow:0 6px 28px #0002; font-size:15px; line-height:1.45 }
+  .deal-banner a { display:block; color:inherit; text-decoration:none }
+  .deal-banner .deal-link { display:block; margin-top:7px; text-decoration:underline; text-underline-offset:3px }
+  .deal-close { position:absolute; right:4px; top:4px; width:40px; height:40px; border:0; background:transparent; color:inherit; font-size:24px; cursor:pointer }
+  @media(max-width:700px) { .deal-banner { right:16px; bottom:12px } }
 </style>
 </head>
 <body>
@@ -688,6 +694,24 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   })();
+</script>
+
+<aside class="deal-banner" aria-label="Transaction announcement">
+    <a href="https://www.civc.com/news/civc-partners-announces-investment-in-23rd-group/"><span>Mercer Point advised 23rd Group on its strategic investment from CIVC Partners.</span> <span class="deal-link">Read announcement</span></a>
+  <button hidden class="deal-close" type="button" aria-label="Dismiss transaction announcement">×</button>
+</aside>
+<script>
+(() => {
+  const banner = document.querySelector('.deal-banner');
+  const close = banner.querySelector('button');
+  const key = 'mp-dismissed-23rd-group';
+  try { if (sessionStorage.getItem(key)) { banner.hidden = true; return; } } catch {}
+  close.hidden = false;
+  close.addEventListener('click', () => {
+    banner.hidden = true;
+    try { sessionStorage.setItem(key, '1'); } catch {}
+  });
+})();
 </script>
 
 </body>
